@@ -3735,6 +3735,64 @@ ins.adsbygoogle[data-anchor-status] {
 </style>
 </head>
 <body class="home wp-singular page-template-default page page-id-112 wp-custom-logo wp-embed-responsive wp-theme-pubinfield is-block-theme customizer-styles-applied jetpack-reblog-enabled has-marketing-bar has-marketing-bar-theme-infield">
+
+<style id="jd-top-whatsapp-contact-style">
+.jd-top-whatsapp-contact{
+  position:fixed;left:10px;bottom:10px;top:auto;z-index:99999;
+  transform:none;display:flex;align-items:center;gap:4px;
+  max-width:calc(100vw - 20px);
+}
+.jd-top-whatsapp-contact a{
+  display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;
+  padding:5px 9px 5px 6px;border-radius:24px;
+  background:linear-gradient(105deg,#20cf69,#079b68);color:#fff!important;
+  text-decoration:none!important;font-size:12px;font-weight:700;line-height:1.15;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:normal;
+}
+.jd-top-whatsapp-contact a:hover{filter:brightness(.96)}
+.jd-top-whatsapp-contact .jd-wa-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px;white-space:normal;line-height:1.15}
+.jd-top-whatsapp-contact .jd-wa-text span:first-child{font-size:10px;font-weight:600}
+.jd-top-whatsapp-contact .jd-wa-text span:last-child{font-size:12px;font-weight:800}
+.jd-top-whatsapp-contact .jd-wa-logo{
+  width:26px;height:26px;flex:0 0 26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:#fff;color:#079b52;
+}
+.jd-top-whatsapp-contact .jd-wa-logo svg{width:17px;height:17px;display:block;fill:currentColor}
+.jd-top-whatsapp-contact .jd-wa-close{
+  width:17px;height:17px;padding:0;border:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#333;color:#fff;font-size:12px;font-weight:700;
+  line-height:1;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+@media(max-width:480px){
+  .jd-top-whatsapp-contact{left:8px;bottom:8px;top:auto;transform:none}
+  .jd-top-whatsapp-contact a{padding:4px 7px 4px 5px;gap:4px}
+  .jd-top-whatsapp-contact .jd-wa-logo{width:23px;height:23px;flex-basis:23px}
+  .jd-top-whatsapp-contact .jd-wa-logo svg{width:15px;height:15px}
+  .jd-top-whatsapp-contact .jd-wa-text span:first-child{font-size:9px}
+  .jd-top-whatsapp-contact .jd-wa-text span:last-child{font-size:11px}
+}
+</style>
+<div class="jd-top-whatsapp-contact" id="jd-whatsapp-float">
+  <a href="https://wa.me/8801756108218" target="_blank" rel="noopener" aria-label="বিস্তারিত জানতে WhatsApp এ যোগাযোগ করুন">
+    <span class="jd-wa-logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.37L3.3 28.9l6.7-1.76A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1a10.35 10.35 0 0 1-5.28-1.45l-.38-.23-3.97 1.04 1.06-3.87-.25-.4A10.38 10.38 0 1 1 16.02 26.3Zm5.7-7.78c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.7.16-.21.31-.81 1.02-.99 1.23-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.16-.18.21-.31.31-.52.1-.2.05-.38-.03-.54-.08-.15-.7-1.69-.96-2.31-.25-.6-.51-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.57s1.1 2.98 1.25 3.19c.16.2 2.16 3.3 5.23 4.62.73.31 1.3.5 1.74.64.73.23 1.4.2 1.93.12.59-.09 1.84-.75 2.1-1.48.26-.72.26-1.33.18-1.46-.08-.13-.28-.2-.59-.36Z"/>
+      </svg>
+    </span>
+    <span class="jd-wa-text"><span>বিস্তারিত জানতে</span><span>হোয়াটসঅ্যাপে যোগাযোগ করুন</span></span>
+  </a>
+  <button class="jd-wa-close" type="button" aria-label="বন্ধ করুন" title="বন্ধ করুন" onclick="document.getElementById('jd-whatsapp-float').style.display='none'">×</button>
+</div>
+<script id="jd-whatsapp-auto-dismiss">
+(function(){
+  var widget = document.getElementById("jd-whatsapp-float");
+  if (widget) {
+    window.setTimeout(function(){ widget.style.display = "none"; }, 15000);
+  }
+})();
+</script>
+
 <div class="wp-site-blocks">
 <header class="wp-block-template-part">
 <div class="wp-block-group has-base-color has-accent-1-background-color has-text-color has-background has-link-color wp-elements-1 has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
@@ -3931,7 +3989,7 @@ ins.adsbygoogle[data-anchor-status] {
 <div class="madrasa-map-frame-wrap" style="width:100%;height:600px;border:1px solid #c39a43;border-radius:8px;overflow:hidden;background:#f5f5f5">
 <iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jamia+Siddiqia+Uttar+Babupura+Helalpress+Rangpur+Bangladesh&amp;output=embed" style="display:block;width:100%;height:100%;border:0" title="জামিয়া সিদ্দিকীয়া মাদ্রাসার অবস্থান মানচিত্র"></iframe>
 </div>
-<p style="text-align:center;margin:10px 0 0"><a href="https://maps.app.goo.gl/6Qi1cRVr7TKxd4Dw7" rel="noopener" target="_blank">গুগল ম্যাপে দিকনির্দেশনা দেখুন</a></p>
+<p style="text-align:center;margin:10px 0 0"><a href="https://maps.app.goo.gl/5touTyK5okNt3Qt88?g_st=ac" rel="noopener" target="_blank">গুগল ম্যাপে দিকনির্দেশনা দেখুন</a></p>
 </section>
 <section class="madrasa-inline-view" hidden="" id="madrasa-books-view">
 <h2>গুরুত্বপূর্ণ লিংক</h2>
@@ -5417,7 +5475,7 @@ __("Go to slide %s","jetpack"),e)+'"></button>'}else r+=`<div class="swiper-pagi
 <nav aria-label="প্রধান মেনু" id="site-menu-panel">
 <div class="menu-head menu-head-folder"><strong><span style="white-space:nowrap;display:inline-block">জামিয়া সিদ্দিকীয়া</span><br/>প্রধান মেনু</strong><button aria-label="মেনু বন্ধ করুন" id="site-menu-close" type="button">×</button></div>
 <div class="menu-caption">দ্রুত সেবা ও অন্যান্য অপশন</div>
-<a class="menu-link" href="https://maps.app.goo.gl/6Qi1cRVr7TKxd4Dw7" rel="noopener" target="_blank"><span class="folder">🗺️</span> মাদ্রাসায় আসার ম্যাপ</a>
+<a class="menu-link" href="https://maps.app.goo.gl/5touTyK5okNt3Qt88?g_st=ac" rel="noopener" target="_blank"><span class="folder">🗺️</span> মাদ্রাসায় আসার ম্যাপ</a>
 <a class="menu-link" href="https://www.allnewspaperbangla.com/#google_vignette" rel="noopener" target="_blank"><span class="folder">📰</span> খবর পড়ুন</a>
 <a class="menu-link" href="https://wa.me/8801797783813" rel="noopener" target="_blank"><span class="folder">☎️</span> পরিচালকের সঙ্গে যোগাযোগ</a>
 <a class="menu-link" href="https://www.facebook.com/jamiasiddikiamadrasa" rel="noopener" target="_blank"><span class="folder">🌐</span> Facebook</a>
