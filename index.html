@@ -3814,7 +3814,6 @@ a:has(.jd-director-call) * {
 </style>
 
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087b48">
 <meta name="description" content="জামিয়া সিদ্দিকীয়া উত্তর বাবুপাড়া মাদ্রাসা রংপুর">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -4284,18 +4283,7 @@ a:has(.jd-director-call) * {
   function showPost(post){
     var title=cleanText(post.title),content=safePostHtml(post.content);
     viewerTitle.textContent=title||'নির্বাচিত পোস্ট';
-    var doc='<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;line-height:1.8;color:#222;padding:16px;max-width:900px;margin:auto;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}a{color:#176b37}</style></head><body><h2>'+title.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})+'</h2>'+content+'
-<script>
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./service-worker.js', {scope: './'})
-      .catch(function (error) { console.warn('PWA service worker registration failed:', error); });
-  });
-})();
-</script>
-
-</body></html>';
+    var doc='<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;line-height:1.8;color:#222;padding:16px;max-width:900px;margin:auto;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}a{color:#176b37}</style></head><body><h2>'+title.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})+'</h2>'+content+'';
     frame.srcdoc=doc;viewer.hidden=false;viewer.scrollIntoView({behavior:'smooth',block:'start'});
   }
   function search(){
@@ -6915,8 +6903,7 @@ html body *:not(svg):not(i):not([class*="icon"]):not(.jd-arabic-name){
 }
 </style>
 
-</body>
-</html>
+
 
 <style id="madrasa-distinct-gradients-and-fit-text">
 /* Keep the director contact card consistent with the website menu and prevent text overflow. */
@@ -7197,3 +7184,17 @@ html body .madrasa-action-card-grid .wp-block-button__link::before{
  .madrasa-action-card-grid #show-admission-form::before{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:17px!important;}
 }
 </style>
+
+
+<script id="jamia-pwa-registration">
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js', {scope: './'})
+      .catch(function (error) { console.warn('PWA service worker registration failed:', error); });
+  });
+})();
+</script>
+
+</body>
+</html>
