@@ -4066,13 +4066,265 @@ ins.adsbygoogle[data-anchor-status] {
   });
 })();
 </script>
-<form action="https://jamiasiddiqiarangpur.wordpress.com/" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search" method="get" role="search">
-<label class="wp-block-search__label screen-reader-text" for="wp-block-search__input-1">Search</label>
-<div class="wp-block-search__inside-wrapper">
-<input class="wp-block-search__input" id="wp-block-search__input-1" name="s" placeholder="রুটিন ও ফলাফল জানতে এখানে সার্চ করুন" required="" type="search" value=""/>
-<button aria-label="Search" class="wp-block-search__button wp-element-button" type="submit">Search</button>
-</div>
-</form>
+<style id="jd-routine-result-search-style">
+#jd-routine-result-search{margin:28px auto;padding:22px;max-width:980px;border:1px solid #dce8d7;border-radius:18px;background:#fbfdf9;box-shadow:0 5px 20px rgba(30,70,35,.07)}
+#jd-routine-result-search h2{margin:0 0 8px;color:#176b37;font-size:clamp(21px,4vw,29px)}
+#jd-routine-result-search>p{margin:0 0 18px;line-height:1.8;color:#536157}
+.jd-rr-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jd-rr-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.jd-rr-field[hidden]{display:none!important}
+.jd-rr-field label{font-weight:700;color:#254a30}
+.jd-rr-field select,.jd-rr-field input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #cbd9ca;border-radius:10px;background:#fff;color:#202820;font:inherit}
+#jd-rr-search-button{grid-column:1/-1;min-height:49px;border:0;border-radius:11px;background:#238044;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#jd-rr-search-button:disabled{opacity:.65;cursor:wait}
+#jd-rr-results{display:grid;gap:10px;margin-top:12px}
+.jd-rr-result{padding:13px 15px;border:1px solid #e0e8df;border-radius:11px;background:#fff}
+.jd-rr-result button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:#175f31;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.jd-rr-result time{display:block;margin-top:5px;color:#777;font-size:13px}
+.jd-rr-result p{margin:7px 0 0;color:#59635a;line-height:1.65}
+#jd-rr-viewer{margin-top:18px}
+#jd-rr-viewer[hidden]{display:none}
+#jd-rr-viewer h3{font-size:18px;color:#176b37}
+#jd-rr-post-frame{width:100%;height:75vh;min-height:520px;border:1px solid #d7e2d5;border-radius:12px;background:#fff}
+@media(max-width:600px){#jd-routine-result-search{padding:16px;margin:20px 10px}.jd-rr-controls{grid-template-columns:1fr}#jd-rr-search-button{grid-column:auto}#jd-rr-post-frame{height:70vh;min-height:440px}}
+</style>
+<section id="jd-routine-result-search" class="jd-routine-result-search" aria-labelledby="jd-routine-result-title">
+  <h2 id="jd-routine-result-title">📚 রুটিন, রেজাল্ট ও বিষয় খুঁজুন</h2>
+  <p>রুটিন বা ফলাফল দেখতে পরীক্ষার ধরন ও বছর নির্বাচন করুন। অন্য বিষয় দেখতে শুধু বিষয় নির্বাচন করলেই হবে।</p>
+  <div class="jd-rr-controls">
+    <div class="jd-rr-field">
+      <label for="jd-rr-category">কোন বিষয় দেখতে চান?</label>
+      <select id="jd-rr-category">
+        <option value="routine">পরীক্ষার রুটিন</option>
+        <option value="result">পরীক্ষার ফলাফল</option>
+        <option value="notice">পরীক্ষার নোটিশ</option>
+        <option value="admission">ভর্তি তথ্যাবলি</option>
+        <option value="teacher">উস্তাদ (শিক্ষক) সংখ্যা</option>
+        <option value="students">শিক্ষার্থী সংখ্যা</option>
+        <option value="board">বোর্ড পরীক্ষা সংক্রান্ত</option>
+        <option value="all">সব পোস্ট ও নোটিশ</option>
+      </select>
+    </div>
+    <div class="jd-rr-field" id="jd-rr-exam-wrap">
+      <label for="jd-rr-exam">পরীক্ষার ধরন</label>
+      <select id="jd-rr-exam"></select>
+    </div>
+    <div class="jd-rr-field" id="jd-rr-year-wrap">
+      <label for="jd-rr-year">কোন বছরের তথ্য দেখতে চান?</label>
+      <select id="jd-rr-year"></select>
+    </div>
+    <div class="jd-rr-field" id="jd-rr-topic-wrap" hidden>
+      <label for="jd-rr-topic">বিষয় নির্বাচন করুন</label>
+      <select id="jd-rr-topic">
+        <option value="ভর্তি">ভর্তি তথ্যাবলি</option>
+        <option value="উস্তাদ">উস্তাদ (শিক্ষক) সংখ্যা</option>
+        <option value="শিক্ষার্থী">শিক্ষার্থী সংখ্যা</option>
+        <option value="নোটিশ">পরীক্ষার নোটিশ</option>
+      </select>
+    </div>
+    <div class="jd-rr-field" style="grid-column:1/-1">
+      <label for="jd-rr-keyword">নাম দিয়ে খুঁজুন (ঐচ্ছিক)</label>
+      <input id="jd-rr-keyword" type="search" placeholder="যেমন: বার্ষিক পরীক্ষার রুটিন">
+    </div>
+    <button id="jd-rr-search-button" type="button">🔎 খুঁজুন</button>
+  </div>
+  <div id="jd-rr-results" aria-live="polite"></div>
+  <div id="jd-rr-viewer" hidden>
+    <h3 id="jd-rr-viewer-title">নির্বাচিত পোস্ট</h3>
+    <iframe id="jd-rr-post-frame" title="মাদ্রাসার পোস্ট" loading="lazy" sandbox="allow-same-origin"></iframe>
+  </div>
+</section>
+<script id="jd-routine-result-search-script">
+(function(){
+  'use strict';
+  var root=document.getElementById('jd-routine-result-search');
+  if(!root)return;
+  var category=root.querySelector('#jd-rr-category'),exam=root.querySelector('#jd-rr-exam');
+  var year=root.querySelector('#jd-rr-year'),topic=root.querySelector('#jd-rr-topic');
+  var keyword=root.querySelector('#jd-rr-keyword'),examWrap=root.querySelector('#jd-rr-exam-wrap');
+  var yearWrap=root.querySelector('#jd-rr-year-wrap'),topicWrap=root.querySelector('#jd-rr-topic-wrap');
+  var button=root.querySelector('#jd-rr-search-button'),results=root.querySelector('#jd-rr-results');
+  var viewer=root.querySelector('#jd-rr-viewer'),frame=root.querySelector('#jd-rr-post-frame');
+  var viewerTitle=root.querySelector('#jd-rr-viewer-title');
+  var currentYear=new Date().getFullYear();
+  for(var y=currentYear;y>=2024;y--){
+    var opt=document.createElement('option');opt.value=String(y);
+    opt.textContent=String(y).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]});
+    year.appendChild(opt);
+  }
+  function setExamOptions(){
+    var c=category.value, options=c==='routine'
+      ? [['প্রথম সাময়িক','প্রথম সাময়িক পরীক্ষা'],['দ্বিতীয় সাময়িক','দ্বিতীয় সাময়িক পরীক্ষা'],['বার্ষিক','বার্ষিক পরীক্ষা']]
+      : [['প্রথম সাময়িক','প্রথম সাময়িক পরীক্ষা'],['দ্বিতীয় সাময়িক','দ্বিতীয় সাময়িক পরীক্ষা'],['বার্ষিক','বার্ষিক পরীক্ষা']];
+    exam.innerHTML='';
+    options.forEach(function(item){var o=document.createElement('option');o.value=item[0];o.textContent=item[1];exam.appendChild(o)});
+  }
+  function updateFields(){
+    var c=category.value, needsYear=c==='routine'||c==='result'||c==='board';
+    examWrap.hidden=!(c==='routine'||c==='result');
+    yearWrap.hidden=!needsYear;
+    topicWrap.hidden=c!=='all';
+    if(c==='all'){examWrap.hidden=true;yearWrap.hidden=true}
+    if(c==='routine'||c==='result')setExamOptions();
+  }
+  category.addEventListener('change',updateFields);updateFields();
+  function addMessage(message){results.innerHTML='';var p=document.createElement('p');p.textContent=message;if(message==='এই নির্বাচন অনুযায়ী কোনো প্রকাশিত পোস্ট পাওয়া যায়নি।'){p.style.color='red';}results.appendChild(p)}
+  function cleanText(value){var box=document.createElement('div');box.innerHTML=value||'';return (box.textContent||'').replace(/\s+/g,' ').trim()}
+  function normalize(s){return String(s||'').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/\s+/g,' ').toLowerCase()}
+  function matchesExam(text,selected){
+    var t=normalize(text);
+    var patterns={
+      'প্রথম সাময়িক':['প্রথম সাময়িক','প্রথম সাময়িক','১ম সাময়িক','১ম সাময়িক','প্রথম সাময়িক পরীক্ষা','১ম সাময়িক পরীক্ষা'],
+      'দ্বিতীয় সাময়িক':['দ্বিতীয় সাময়িক','দ্বিতীয় সাময়িক','দ্বিতীয় সাময়িক','দ্বিতীয় সাময়িক','২য় সাময়িক','২য় সাময়িক','২য় সাময়িক','২য় সাময়িক'],
+      'তৃতীয় সাময়িক':['তৃতীয় সাময়িক','তৃতীয় সাময়িক','তৃতীয় সাময়িক','তৃতীয় সাময়িক','৩য় সাময়িক','৩য় সাময়িক','৩য় সাময়িক পরীক্ষা','৩য় সাময়িক পরীক্ষা'],
+      'বার্ষিক':['বার্ষিক','বার্ষিক পরীক্ষা','বার্ষিক পরীক্ষার']
+    }[selected]||[];
+    return patterns.some(function(p){return t.indexOf(normalize(p))!==-1});
+  }
+  function categorySearchTerm(c){
+    return {routine:'রুটিন',result:'ফলাফল',notice:'নোটিশ',admission:'ভর্তি',teacher:'উস্তাদ',students:'শিক্ষার্থী',board:'বোর্ড পরীক্ষা',all:(topic.value||'')}[c]||'';
+  }
+  function safePostHtml(raw){
+    var doc=new DOMParser().parseFromString('<div>'+String(raw||'')+'</div>','text/html');
+    doc.querySelectorAll('script,style,iframe,object,embed,form,button,input,textarea,select,meta,link').forEach(function(n){n.remove()});
+    doc.body.querySelectorAll('*').forEach(function(el){
+      Array.from(el.attributes).forEach(function(a){
+        if(/^on/i.test(a.name)||((a.name==='href'||a.name==='src')&&/^\s*javascript:/i.test(a.value)))el.removeAttribute(a.name);
+      });
+    });
+    return doc.body.innerHTML;
+  }
+  function showPost(post){
+    var title=cleanText(post.title),content=safePostHtml(post.content);
+    viewerTitle.textContent=title||'নির্বাচিত পোস্ট';
+    var doc='<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;line-height:1.8;color:#222;padding:16px;max-width:900px;margin:auto;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}a{color:#176b37}</style></head><body><h2>'+title.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})+'</h2>'+content+'</body></html>';
+    frame.srcdoc=doc;viewer.hidden=false;viewer.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function search(){
+    var c=category.value,selectedYear=year.value,term=categorySearchTerm(c),extra=keyword.value.trim();
+    if(c==='board')term='';
+    button.disabled=true;button.textContent='খোঁজা হচ্ছে…';viewer.hidden=true;frame.removeAttribute('srcdoc');
+    addMessage('ওয়ার্ডপ্রেসের প্রকাশিত পোস্ট খোঁজা হচ্ছে…');
+    var params=new URLSearchParams();params.set('number','100');params.set('order','DESC');
+    params.set('fields','ID,date,title,URL,content,excerpt');
+    if(term)params.set('search',term);
+    var wpSite='256979627';
+    function fetchWpV2(){
+      var base='https://public-api.wordpress.com/wp/v2/sites/'+wpSite+'/posts?per_page=100&orderby=date&order=desc&_fields=id,date,link,title,excerpt,content';
+      if(term)base+='&search='+encodeURIComponent(term);
+      var all=[],page=1,maxPages=10;
+      function loadPage(){
+        return fetch(base+'&page='+page,{method:'GET',mode:'cors',credentials:'omit',headers:{'Accept':'application/json'}})
+          .then(function(r){
+            if(!r.ok)throw new Error('WordPress API v2 HTTP '+r.status);
+            var total=Number(r.headers.get('X-WP-TotalPages')||0);
+            return r.json().then(function(data){return {data:data,total:total}});
+          })
+          .then(function(result){
+            if(!Array.isArray(result.data))throw new Error('WordPress API v2 returned unexpected data');
+            all=all.concat(result.data.map(function(p){return {id:p.id,date:p.date,link:p.link,title:cleanText(p.title&&p.title.rendered),excerpt:cleanText(p.excerpt&&p.excerpt.rendered),content:p.content&&p.content.rendered||''}}));
+            if(result.data.length===100 && page<Math.min(result.total||maxPages,maxPages)){page++;return loadPage()}
+            return all;
+          });
+      }
+      return loadPage();
+    }
+    function fetchWpV11(){
+      var api='https://public-api.wordpress.com/rest/v1.1/sites/'+wpSite+'/posts/?number=100&order=DESC';
+      if(term)api+='&search='+encodeURIComponent(term);
+      return fetch(api,{method:'GET',mode:'cors',credentials:'omit',headers:{'Accept':'application/json'}})
+        .then(function(r){if(!r.ok)throw new Error('WordPress.com API HTTP '+r.status);return r.json()})
+        .then(function(data){if(!data||!Array.isArray(data.posts))throw new Error('WordPress.com returned no posts array');return data.posts.map(function(p){return {id:p.ID,date:p.date,link:p.URL,title:cleanText(p.title),excerpt:cleanText(p.excerpt),content:p.content||''}})});
+    }
+    function fetchNativeSearch(){
+      var url='https://jamiasiddiqiarangpur.wordpress.com/?s='+encodeURIComponent(term||'');
+      return fetch(url,{method:'GET',mode:'cors',credentials:'omit'})
+        .then(function(r){if(!r.ok)throw new Error('WordPress site HTTP '+r.status);return r.text()})
+        .then(function(markup){
+          var doc=new DOMParser().parseFromString(markup,'text/html');
+          return Array.from(doc.querySelectorAll('article')).map(function(article){
+            var a=article.querySelector('h1 a,h2 a,h3 a,.entry-title a');
+            if(!a)return null;
+            var time=article.querySelector('time');
+            var content=article.querySelector('.entry-content,.entry-summary');
+            return {id:a.href,date:time?(time.getAttribute('datetime')||time.textContent):'',link:a.href,title:cleanText(a.textContent),excerpt:cleanText(content&&content.textContent),content:content?content.innerHTML:''};
+          }).filter(Boolean);
+        });
+    }
+    fetchWpV2().catch(function(){return fetchWpV11()}).catch(function(){return fetchNativeSearch()})
+    .then(function(posts){
+      if(c==='routine'||c==='result'){
+        posts=posts.filter(function(post){
+          var titleSummary=normalize((post.title||'')+' '+(post.excerpt||''));
+          var fullText=normalize(cleanText(post.content||''));
+          // normalize() বাংলা অঙ্ককে ইংরেজি অঙ্কে রূপান্তর করে।
+          // তাই এখানে সঠিক চার অঙ্কের সাল বের করা হয়; পোস্ট প্রকাশের সালকে পরীক্ষার সাল ধরা হয় না।
+          var titleYears=titleSummary.match(/(?:19|20)\d{2}/g)||[];
+          var bodyYears=fullText.match(/(?:19|20)\d{2}/g)||[];
+          var selected=String(selectedYear);
+          var yearMatches=titleYears.length
+            ? titleYears.indexOf(selected)!==-1
+            : (bodyYears.indexOf(selected)!==-1 &&
+               bodyYears.filter(function(y,i,a){return a.indexOf(y)===i}).length===1);
+          var searchable=titleSummary+' '+fullText;
+          var examMatches=matchesExam(searchable,exam.value);
+          var categoryWord=c==='routine'
+            ? normalize((post.title||'')+' '+(post.excerpt||'')+' '+cleanText(post.content||'')).indexOf('রুটিন')!==-1
+            : (normalize((post.title||'')+' '+(post.excerpt||'')+' '+cleanText(post.content||'')).indexOf('ফলাফল')!==-1 ||
+               normalize((post.title||'')+' '+(post.excerpt||'')+' '+cleanText(post.content||'')).indexOf('রেজাল্ট')!==-1);
+          return yearMatches&&examMatches&&categoryWord;
+        });
+      }
+      if(c==='board'){
+        posts=posts.filter(function(post){
+          var titleSummary=normalize((post.title||'')+' '+(post.excerpt||''));
+          var fullText=normalize(cleanText(post.content||''));
+          var titleYears=titleSummary.match(/(?:19|20)\\d{2}/g)||[];
+          var bodyYears=fullText.match(/(?:19|20)\\d{2}/g)||[];
+          var selected=String(selectedYear);
+          var yearMatches=titleYears.length
+            ? titleYears.indexOf(selected)!==-1
+            : (bodyYears.indexOf(selected)!==-1 &&
+               bodyYears.filter(function(y,i,a){return a.indexOf(y)===i}).length===1);
+          var searchable=titleSummary+' '+fullText;
+          var boardTerms=[
+            'বোর্ড','বোর্ড পরীক্ষা','বোর্ডের পরীক্ষা','বোর্ড পরীক্ষার',
+            'বেফাক','বেফাকুল মাদারিস','বেফাক পরীক্ষা',
+            'ইত্তেহাদ','ইত্তেহাদুল মাদারিস',
+            'কেন্দ্রীয় পরীক্ষা','কেন্দ্রীয় পরীক্ষা','মারকাযী পরীক্ষা','মারকাযি পরীক্ষা',
+            'দাওরা পরীক্ষা','তাকমিল পরীক্ষা'
+          ];
+          var boardMatches=boardTerms.some(function(term){
+            return searchable.indexOf(normalize(term))!==-1;
+          });
+          return yearMatches&&boardMatches;
+        });
+      }
+      if(c==='notice')posts=posts.filter(function(post){return normalize(post.title+' '+post.excerpt).indexOf('নোটিশ')!==-1});
+      if(c==='admission')posts=posts.filter(function(post){return normalize(post.title+' '+post.excerpt).indexOf('ভর্তি')!==-1});
+      if(c==='teacher')posts=posts.filter(function(post){return normalize(post.title+' '+post.excerpt).indexOf('উস্তাদ')!==-1||normalize(post.title+' '+post.excerpt).indexOf('শিক্ষক')!==-1});
+      if(c==='students')posts=posts.filter(function(post){return normalize(post.title+' '+post.excerpt).indexOf('শিক্ষার্থী')!==-1||normalize(post.title+' '+post.excerpt).indexOf('ছাত্র')!==-1});
+      if(c==='all'&&term)posts=posts.filter(function(post){return normalize(post.title+' '+post.excerpt+' '+post.content).indexOf(normalize(term))!==-1});
+      if(extra){var q=normalize(extra);posts=posts.filter(function(post){return normalize(post.title+' '+post.content+' '+post.excerpt).indexOf(q)!==-1})}
+      results.innerHTML='';
+      if(!posts.length){addMessage('এই নির্বাচন অনুযায়ী কোনো প্রকাশিত পোস্ট পাওয়া যায়নি।');return}
+      posts.forEach(function(post){
+        var card=document.createElement('article');card.className='jd-rr-result';
+        var open=document.createElement('button');open.type='button';open.textContent=post.title||'শিরোনাম নেই';
+        open.addEventListener('click',function(){showPost(post)});
+        var date=document.createElement('time');date.dateTime=post.date||'';
+        var d=new Date(post.date);date.textContent=isNaN(d.getTime())?'':d.toLocaleDateString('bn-BD',{year:'numeric',month:'long',day:'numeric'});
+        var excerpt=document.createElement('p');excerpt.textContent=(post.excerpt||cleanText(post.content)).slice(0,240);
+        card.appendChild(open);if(date.textContent)card.appendChild(date);if(excerpt.textContent)card.appendChild(excerpt);results.appendChild(card);
+      });
+    }).catch(function(error){
+      addMessage('WordPress থেকে পোস্ট আনা যাচ্ছে না। সাইটের পাবলিক পোস্ট API/অনুমতি বা ইন্টারনেট সংযোগ পরীক্ষা করতে হবে। বিস্তারিত: '+error.message);
+    }).finally(function(){button.disabled=false;button.textContent='🔎 খুঁজুন'});
+  }
+  button.addEventListener('click',search);
+  keyword.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();search()}});
+})();
+</script>
 </div>
 <div class="wp-block-template-part" id="jd-islamic-footer">
 <div class="wp-block-group has-base-color has-accent-1-background-color has-text-color has-background has-link-color wp-elements-2 has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
@@ -5707,7 +5959,13 @@ __("Go to slide %s","jetpack"),e)+'"></button>'}else r+=`<div class="swiper-pagi
     var input=form.querySelector('input[name="s"]');
     if(!input || !input.value.trim()) return;
     var action=form.getAttribute('action')||location.pathname;
-    var url=new URL(action,location.href); url.searchParams.set('s',input.value.trim());
+    var query=input.value.trim();
+    var type=form.querySelector('#jd-routine-result-type');
+    if(type){
+      if(type.value==='routine') query='রুটিন '+query;
+      else if(type.value==='result') query='রেজাল্ট ফলাফল '+query;
+    }
+    var url=new URL(action,location.href); url.searchParams.set('s',query);
     e.preventDefault(); showSearchPage(url.href,true);
   });
   window.addEventListener('popstate',function(){
@@ -5716,6 +5974,19 @@ __("Go to slide %s","jetpack"),e)+'"></button>'}else r+=`<div class="swiper-pagi
   });
 })();
 </script>
+
+<style id="jd-routine-result-search-style">
+.jd-routine-result-search{max-width:850px;margin:28px auto;padding:22px;border:1px solid #d8e3ef;border-radius:18px;background:linear-gradient(135deg,#f5f9ff,#fff);box-shadow:0 8px 24px rgba(25,70,120,.08);box-sizing:border-box}
+.jd-routine-result-search h2{margin:0 0 9px;text-align:center;font-size:clamp(21px,4vw,29px);color:#123e70}
+.jd-routine-result-search p{text-align:center;margin:0 0 17px;color:#475569;line-height:1.7}
+.jd-routine-result-form{display:grid;grid-template-columns:minmax(130px, .75fr) minmax(0,2fr);gap:10px;align-items:stretch}
+.jd-routine-result-form select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #b8c9dc;border-radius:10px;background:#fff;font:inherit;color:#183b5b}
+.jd-routine-result-form .wp-block-search__inside-wrapper{display:flex;gap:8px;min-width:0}
+.jd-routine-result-form .wp-block-search__input{min-width:0;min-height:48px;border:1px solid #b8c9dc;border-radius:10px;padding:10px 12px;box-sizing:border-box}
+.jd-routine-result-form .wp-block-search__button{min-height:48px;border:0;border-radius:10px;background:#145da0;color:#fff;font-weight:700;padding:10px 17px;white-space:nowrap}
+.jd-routine-result-search small{display:block;text-align:center;margin-top:12px;color:#64748b;line-height:1.6}
+@media(max-width:600px){.jd-routine-result-search{margin:18px 10px;padding:16px}.jd-routine-result-form{grid-template-columns:1fr}.jd-routine-result-form .wp-block-search__inside-wrapper{flex-direction:column}.jd-routine-result-form .wp-block-search__button{width:100%}}
+</style>
 <style id="jd-inpage-search-style">
 body.jd-search-loading:after{content:'সার্চ করা হচ্ছে…';position:fixed;inset:0;z-index:999999;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#155eab}
 </style>
